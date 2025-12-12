@@ -133,7 +133,7 @@ function getAllConfig(request, hostName, proxyList, page = 0) {
         for (const protocol of PROTOCOLS) {
           // Special exceptions
           if (protocol === "ss") {
-            uri.username = btoa(`none:${uuid}`);
+            uri.username = btoa(`aes-128-gcm:${uuid}`);
             uri.searchParams.set(
               "plugin",
               `v2ray-plugin${
@@ -306,7 +306,7 @@ export default {
                 uri.protocol = protocol;
                 uri.port = port.toString();
                 if (protocol == "ss") {
-                  uri.username = btoa(`none:${uuid}`);
+                  uri.username = btoa(`aes-128-gcm:${uuid}`);
                   uri.searchParams.set(
                     "plugin",
                     `v2ray-plugin${port == 80 ? "" : ";tls"};mux=0;mode=websocket;path=/${proxy.proxyIP}-${
